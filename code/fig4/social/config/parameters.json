@@ -1,0 +1,51 @@
+{
+  "video_fps_hz": 30.0,
+  "point_score_threshold": 0.2,
+  "rolling_median_seconds": 0.5,
+  "interpolation_max_gap_seconds": 0.5,
+  "savgol_seconds": 0.8,
+  "savgol_polyorder": 2,
+  "contact_definition": "min of all 25 cross-mouse distances across nose, head, body1, body2, hip <= 2 cm; frame must have at least one finite cross-mouse distance",
+  "contact_threshold_cm": 2.0,
+  "window_seconds": 0.5,
+  "window_step_seconds": 0.25,
+  "window_purity": 0.9,
+  "event_gap_max_steps": 2,
+  "bands_hz": {
+    "delta": [
+      1,
+      4
+    ],
+    "theta": [
+      4,
+      8
+    ],
+    "alpha": [
+      8,
+      12
+    ],
+    "beta": [
+      12,
+      30
+    ],
+    "low_gamma": [
+      30,
+      50
+    ],
+    "high_gamma": [
+      50,
+      80
+    ],
+    "high_frequency": [
+      80,
+      150
+    ]
+  },
+  "coherence_definition": "Per-window mean-detrended signal, one periodic Hann taper and one rFFT; per band coherence-like value = abs(sum(Sxy))^2/(sum(Sxx)*sum(Syy)). No Welch/multitaper averaging.",
+  "statistical_unit": "subject; average windows within merged same-label events, then average events within each mouse and label; pair contact minus non-contact across mice.",
+  "fdr": "Benjamini-Hochberg independently within each frequency band over 15 unique channel pairs at subject level.",
+  "representative_trajectory": {
+    "mouse": "mouse6",
+    "session": "20260520_6_social"
+  }
+}

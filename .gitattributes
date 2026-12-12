@@ -1,0 +1,39 @@
+# Normalise line endings in the repository; check out LF everywhere.
+* text=auto eol=lf
+
+*.py      text eol=lf
+*.md      text eol=lf
+*.txt     text eol=lf
+*.json    text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.csv     text eol=lf
+*.cfg     text eol=lf
+*.toml    text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Windows launchers keep CRLF.
+*.ps1     text eol=crlf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+
+# Binary artefacts are never modified by git.
+*.h5      binary
+*.hdf5    binary
+*.npz     binary
+*.npy     binary
+*.pt      binary
+*.pth     binary
+*.pkl     binary
+*.mat     binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.tif     binary
+*.tiff    binary
+*.svg     text eol=lf
+*.pdf     binary
+*.mp4     binary
+*.mov     binary
+*.zip     binary

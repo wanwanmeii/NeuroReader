@@ -1,0 +1,9 @@
+MIT License
+
+This subdirectory is an independent module of the acquisition software and is
+released under the MIT License, separately from the GPL-3.0 terms that apply
+to the graphical-interface modules in the parent directory.
+
+SPDX-License-Identifier: MIT
+
+The full MIT text is in the LICENSE file at the repository root.

@@ -1,0 +1,91 @@
+default_profile: seizure_detector_SOTA
+profiles:
+  seizure_detector_SOTA:
+    label: seizure_detector_SOTA
+    description: 'Accepted deployment: frozen ShallowConvNet + GRU with fast
+      shared-context rolling filtfilt, incremental timestamp regularization,
+      50 Hz-only notch, and 30 s model context. Training preprocessing differs;
+      see the paired deployment-validation report.'
+    model_dir: seizure_model/weights/seizure_detector_SOTA
+    source_fs: 1000.0
+    target_fs: 256.0
+    filter_mode: rolling_filtfilt
+    filter_context_seconds: 30.0
+    model_context_seconds: 30.0
+    window_seconds: 4.0
+    window_step_seconds: 1.0
+    inference_period_seconds: 1.0
+    highpass_hz: 0.1
+    notch_base_hz: 50.0
+    notch_mode: base50
+    notch_q: 35.0
+    threshold_on: 0.85
+    threshold_off: 0.85
+    max_good_gap_ms: 50.0
+    max_warn_gap_ms: 250.0
+    max_bad_missing_ms_30s: 1000.0
+    bad_channel_std_uv: 1.0e-06
+    flatline_abs_diff_uv: 1.0e-09
+    flatline_ratio_bad: 0.8
+    clipping_abs_uv: 50000.0
+    clipping_ratio_bad: 0.05
+    device: auto
+    warmup_on_start: true
+    warmup_steps: 2
+    write_debug_npz: false
+    debug_max_steps: 5
+    regularization_mode: incremental_ring
+  seizure_detector_SOTA_full_context_fallback:
+    label: seizure_detector_SOTA_full_context_fallback
+    description: 'Shared-context fallback with full timestamp regularization;
+      same frozen model and filter settings as the fast deployment profile.
+      This is not per-window training-matched preprocessing.'
+    model_dir: seizure_model/weights/seizure_detector_SOTA
+    source_fs: 1000.0
+    target_fs: 256.0
+    filter_mode: rolling_filtfilt
+    filter_context_seconds: 30.0
+    model_context_seconds: 30.0
+    window_seconds: 4.0
+    window_step_seconds: 1.0
+    inference_period_seconds: 1.0
+    highpass_hz: 0.1
+    notch_base_hz: 50.0
+    notch_mode: base50
+    notch_q: 35.0
+    threshold_on: 0.85
+    threshold_off: 0.85
+    max_good_gap_ms: 50.0
+    max_warn_gap_ms: 250.0
+    max_bad_missing_ms_30s: 1000.0
+    bad_channel_std_uv: 1.0e-06
+    flatline_abs_diff_uv: 1.0e-09
+    flatline_ratio_bad: 0.8
+    clipping_abs_uv: 50000.0
+    clipping_ratio_bad: 0.05
+    device: auto
+    warmup_on_start: true
+    warmup_steps: 2
+    write_debug_npz: false
+    debug_max_steps: 5
+    regularization_mode: full_context
+benchmark:
+  schemes:
+  - name: seizure_detector_SOTA_shallowconvnet_gru_incremental_ring_rolling_filtfilt_base50_30s
+    profile: seizure_detector_SOTA
+    regularization_mode: incremental_ring
+    filter_mode: rolling_filtfilt
+    notch_mode: base50
+    filter_context_seconds: 30.0
+    source_fs: 1000.0
+    threshold_on: 0.85
+    threshold_off: 0.85
+  - name: seizure_detector_SOTA_shallowconvnet_gru_full_context_rolling_filtfilt_base50_30s
+    profile: seizure_detector_SOTA_full_context_fallback
+    regularization_mode: full_context
+    filter_mode: rolling_filtfilt
+    notch_mode: base50
+    filter_context_seconds: 30.0
+    source_fs: 1000.0
+    threshold_on: 0.85
+    threshold_off: 0.85

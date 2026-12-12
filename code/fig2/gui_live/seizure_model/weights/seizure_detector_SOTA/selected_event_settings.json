@@ -1,0 +1,7 @@
+{
+    "event_min_duration":  0,
+    "event_threshold":  0.5,
+    "source":  "final_top3_buf30_h16_feat16_f40_k75_seed2031",
+    "event_merge_gap":  0,
+    "semantics":  "real-time newest-window decision; no merge gap; no min duration"
+}

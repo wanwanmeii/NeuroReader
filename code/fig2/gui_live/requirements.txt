@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+h5py
+PyYAML
+tqdm
+PyQt5
+pyqtgraph
+qasync
+bleak
+torch

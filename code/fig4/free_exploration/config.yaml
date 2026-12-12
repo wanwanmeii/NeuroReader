@@ -1,0 +1,54 @@
+protocol:
+  fps: 30.0
+  score_threshold: 0.2
+  rolling_median_seconds: 0.5
+  interpolation_max_gap_seconds: 1.0
+  savitzky_golay_seconds: 0.8
+  savitzky_golay_polyorder: 2
+  maximum_valid_speed_cm_s: 120.0
+  moving_threshold_cm_s: 0.5
+  state_window_seconds: 1.0
+  state_step_seconds: 0.5
+  state_purity: 0.9
+  eeg_window_seconds: 1.0
+  eeg_window_step_seconds: 0.5
+  eeg_window_min_finite_fraction: 0.99
+  multitaper_time_bandwidth: 2.0
+  multitaper_count: 3
+  line_noise_exclusions_hz:
+    - [49.0, 51.0]
+    - [99.0, 101.0]
+    - [149.0, 151.0]
+  frequency_bands_hz:
+    delta: [1.0, 4.0]
+    theta: [4.0, 8.0]
+    alpha: [8.0, 13.0]
+    beta: [15.0, 30.0]
+    low_gamma: [30.0, 50.0]
+    high_gamma: [50.0, 80.0]
+    high_frequency: [80.0, 200.0]
+  plotted_bands: [delta, theta, alpha, beta]
+  significance_alpha: 0.05
+  fdr_scope: within_band_across_15_channel_pairs
+
+figure:
+  example_session_id: mouse4__20260512_4_before1_example
+  speed_example_start_seconds: 300.0
+  speed_density_xmax_cm_s: 5.0
+  speed_density_bins: 35
+  trajectory_arena_cm: 40.0
+  trajectory_center_cm: [8.0, 8.0, 24.0, 24.0]
+  channel_order: [V1, S1, M1, M2, S2, V2]
+  channel_display_names: ["V(L)", "S(L)", "M(L)", "M(R)", "S(R)", "V(R)"]
+  matrix_color_limit: 0.4
+
+paths:
+  manifest: ../../../data/fig4/free_exploration/sessions.csv
+  arena_registry: ../../../data/fig4/free_exploration/arena_registry.json
+  data_root: ../../../data/fig4/free_exploration
+  derived_root: ../../../result/fig4/free_exploration/derived
+  figures_root: ../../../result/fig4/free_exploration/figures
+  reports_root: ../../../result/fig4/free_exploration/reports
+  reference_group_statistics: ../../../data/fig4/free_exploration/reference/coh_group_statistics.csv
+  reference_state_windows: ../../../data/fig4/free_exploration/reference/state_window_manifest.csv
+  reference_example_track: ../../../data/fig4/free_exploration/reference/mouse4_example_smoothed_track.csv

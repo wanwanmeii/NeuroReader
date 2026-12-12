@@ -1,0 +1,5 @@
+# Figure analysis and plotting; Python 3.12.
+-r requirements-release.txt
+# Imported by model utilities and figure verification/export helpers.
+tqdm>=4.66
+imageio>=2.34

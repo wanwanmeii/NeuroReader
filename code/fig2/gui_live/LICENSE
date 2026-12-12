@@ -1,0 +1,14 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+The Python modules in this directory form the graphical interface of the
+acquisition software and are distributed under the GNU General Public
+License, version 3.
+
+SPDX-License-Identifier: GPL-3.0-only
+
+The complete license text is in LICENSES/GPL-3.0.txt at the repository root
+and is available online at <https://www.gnu.org/licenses/gpl-3.0.txt>.
+
+The `seizure_runtime/` subdirectory is an independent module that is
+separately available under the MIT License; see `seizure_runtime/LICENSE`.
